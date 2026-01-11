@@ -1,0 +1,29 @@
+name = "spaced-repetition-app"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "learning-cards-db"
+database_id = "your-database-id-here"
+
+# KV Namespace for sessions
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "your-kv-namespace-id-here"
+
+# Durable Object binding
+[[durable_objects.bindings]]
+name = "REALTIME"
+class_name = "RealtimeBroadcaster"
+script_name = "spaced-repetition-app"
+
+# Durable Object migration
+[[migrations]]
+tag = "v1"
+new_classes = ["RealtimeBroadcaster"]
+
+# Environment variables
+[vars]
+APP_SECRET = "your-secret-key-here"
